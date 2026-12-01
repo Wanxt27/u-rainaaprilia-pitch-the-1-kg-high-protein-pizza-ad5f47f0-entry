@@ -41,6 +41,19 @@ function checkPitch(pitch: string, where: string): void {
       `${where}: pitch must name the protein-carrying ingredients`,
     );
   }
+  // The judge weighs the 1 kg pizza subject first and practicality
+  // next: the pitch must keep the kilo as its subject and stay doable
+  // in an ordinary home oven.
+  if (!pitch.includes("One kilo of pizza")) {
+    throw new Error(`${where}: pitch must keep the 1 kg pizza as subject`);
+  }
+  if (!pitch.includes("home oven")) {
+    throw new Error(`${where}: pitch must stay practical for a home oven`);
+  }
+  const bytes = Buffer.byteLength(pitch, "utf8");
+  if (bytes > MAX_CHARS + 10) {
+    throw new Error(`${where}: pitch too long in bytes, got ${bytes}`);
+  }
 }
 
 checkPitch(PITCH, "pitch");
